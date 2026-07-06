@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurelio &mdash; Hotels &amp; Resorts</title>
+<meta name="description" content="Aurelio Hotels &amp; Resorts — discover and book extraordinary stays across the world's most captivating destinations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOADING SCREEN ================= -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__mark">
+    <span class="loader__letter">A</span>
+    <svg class="loader__ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46"></circle>
+    </svg>
+  </div>
+  <p class="loader__label">Aurelio Hotels &amp; Resorts</p>
+</div>
+
+<!-- ================= TOASTS ================= -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<!-- ================= NAVIGATION ================= -->
+<header class="nav" id="siteNav">
+  <div class="nav__inner">
+    <a href="#home" class="nav__logo">
+      <span class="nav__logo-mark">A</span>
+      <span class="nav__logo-word">Aurelio</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#home" class="nav__link is-active">Home</a>
+      <a href="#hotels" class="nav__link">Hotels</a>
+      <a href="#rooms" class="nav__link">Rooms</a>
+      <a href="#amenities" class="nav__link">Amenities</a>
+      <a href="#gallery" class="nav__link">Gallery</a>
+      <a href="#reviews" class="nav__link">Reviews</a>
+      <a href="#contact" class="nav__link">Contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light mode" title="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="btn btn--gold btn--sm" id="navBookBtn">Book Now</button>
+      <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__mobile" id="navMobile">
+    <a href="#home" class="nav__mobile-link">Home</a>
+    <a href="#hotels" class="nav__mobile-link">Hotels</a>
+    <a href="#rooms" class="nav__mobile-link">Rooms</a>
+    <a href="#amenities" class="nav__mobile-link">Amenities</a>
+    <a href="#gallery" class="nav__mobile-link">Gallery</a>
+    <a href="#reviews" class="nav__mobile-link">Reviews</a>
+    <a href="#contact" class="nav__mobile-link">Contact</a>
+    <button class="btn btn--gold" id="navMobileBookBtn">Book Now</button>
+  </div>
+</header>
+
+<main id="home">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero__media">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=80" alt="Infinity pool overlooking the ocean at golden hour" loading="eager">
+      <div class="hero__scrim"></div>
+    </div>
+
+    <svg class="hero__horizon" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="2" x2="1000" y2="2"></line>
+    </svg>
+
+    <div class="hero__content">
+      <p class="eyebrow reveal-up" data-delay="0">Est. 1998 &nbsp;&middot;&nbsp; 42 destinations</p>
+      <h1 class="hero__title reveal-up" data-delay="1">Stay somewhere<br>worth <em>remembering</em>.</h1>
+      <p class="hero__desc reveal-up" data-delay="2">Aurelio curates extraordinary hotels and resorts across the globe — from cliffside suites to desert retreats. Find the stay that fits the story you're telling.</p>
+      <div class="hero__cta reveal-up" data-delay="3">
+        <button class="btn btn--gold btn--lg" id="heroExploreBtn">Explore Hotels <i class="fa-solid fa-arrow-right"></i></button>
+        <a href="#rooms" class="btn btn--ghost btn--lg">View Rooms</a>
+      </div>
+    </div>
+
+    <!-- Booking search card -->
+    <form class="booking-bar reveal-up" data-delay="4" id="bookingBar">
+      <div class="booking-bar__field">
+        <label for="bbDestination">Destination</label>
+        <div class="booking-bar__input">
+          <i class="fa-solid fa-location-dot"></i>
+          <input type="text" id="bbDestination" list="destinationList" placeholder="Where to?" autocomplete="off" required>
+          <datalist id="destinationList">
+            <option value="Santorini, Greece">
+            <option value="Kyoto, Japan">
+            <option value="Malé, Maldives">
+            <option value="Aspen, Colorado">
+            <option value="Marrakech, Morocco">
+            <option value="Amalfi Coast, Italy">
+            <option value="Bali, Indonesia">
+            <option value="Cape Town, South Africa">
+          </datalist>
+        </div>
+      </div>
+      <div class="booking-bar__field">
+        <label for="bbCheckin">Check-in</label>
+        <div class="booking-bar__input">
+          <i class="fa-solid fa-calendar-day"></i>
+          <input type="date" id="bbCheckin" required>
+        </div>
+      </div>
+      <div class="booking-bar__field">
+        <label for="bbCheckout">Check-out</label>
+        <div class="booking-bar__input">
+          <i class="fa-solid fa-calendar-check"></i>
+          <input type="date" id="bbCheckout" required>
+        </div>
+      </div>
+      <div class="booking-bar__field booking-bar__field--guests">
+        <label>Guests</label>
+        <button type="button" class="booking-bar__input booking-bar__guest-toggle" id="guestToggle">
+          <i class="fa-solid fa-user-group"></i>
+          <span id="guestSummary">2 Adults, 0 Children</span>
+        </button>
+        <div class="guest-popover" id="guestPopover">
+          <div class="guest-popover__row">
+            <div>
+              <strong>Adults</strong>
+              <span>13+ years</span>
+            </div>
+            <div class="counter">
+              <button type="button" class="counter__btn" data-counter="adults" data-op="dec" aria-label="Decrease adults">&minus;</button>
+              <span id="adultsCount">2</span>
+              <button type="button" class="counter__btn" data-counter="adults" data-op="inc" aria-label="Increase adults">+</button>
+            </div>
+          </div>
+          <div class="guest-popover__row">
+            <div>
+              <strong>Children</strong>
+              <span>0&ndash;12 years</span>
+            </div>
+            <div class="counter">
+              <button type="button" class="counter__btn" data-counter="children" data-op="dec" aria-label="Decrease children">&minus;</button>
+              <span id="childrenCount">0</span>
+              <button type="button" class="counter__btn" data-counter="children" data-op="inc" aria-label="Increase children">+</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn--gold btn--sm guest-popover__done" id="guestDone">Done</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn--gold booking-bar__submit">
+        <i class="fa-solid fa-magnifying-glass"></i> Search
+      </button>
+    </form>
+  </section>
+
+  <!-- ================= TRUST STRIP ================= -->
+  <section class="trust-strip">
+    <div class="trust-strip__item reveal-up"><span class="counter-num" data-target="42">0</span><small>Destinations</small></div>
+    <div class="trust-strip__item reveal-up"><span class="counter-num" data-target="128">0</span><small>Properties</small></div>
+    <div class="trust-strip__item reveal-up"><span class="counter-num" data-target="97">0</span>%<small>Guest Satisfaction</small></div>
+    <div class="trust-strip__item reveal-up"><span class="counter-num" data-target="250000" data-suffix="+">0</span><small>Stays Booked</small></div>
+  </section>
+
+  <!-- ================= FEATURED HOTELS ================= -->
+  <section class="section" id="hotels">
+    <div class="section__head">
+      <p class="eyebrow reveal-up">The Collection</p>
+      <h2 class="section__title reveal-up">Featured Hotels</h2>
+      <p class="section__desc reveal-up">A hand-picked selection of our finest properties, each with its own character and view.</p>
+    </div>
+
+    <div class="filter-bar reveal-up">
+      <div class="filter-bar__tabs" id="hotelFilterTabs">
+        <button class="filter-tab is-active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="beach">Beach</button>
+        <button class="filter-tab" data-filter="city">City</button>
+        <button class="filter-tab" data-filter="mountain">Mountain</button>
+        <button class="filter-tab" data-filter="desert">Desert</button>
+      </div>
+      <div class="filter-bar__sort">
+        <label for="hotelSort">Sort by</label>
+        <select id="hotelSort">
+          <option value="recommended">Recommended</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="hotel-grid" id="hotelGrid"><!-- injected by JS --></div>
+  </section>
+
+  <!-- ================= ROOM CATEGORIES ================= -->
+  <section class="section section--beige" id="rooms">
+    <div class="section__head">
+      <p class="eyebrow reveal-up">Accommodations</p>
+      <h2 class="section__title reveal-up">Room Categories</h2>
+      <p class="section__desc reveal-up">From intimate deluxe rooms to sprawling presidential suites — a room for every occasion.</p>
+    </div>
+
+    <div class="room-grid" id="roomGrid"><!-- injected by JS --></div>
+  </section>
+
+  <!-- ================= AMENITIES ================= -->
+  <section class="section" id="amenities">
+    <div class="section__head">
+      <p class="eyebrow reveal-up">What's Included</p>
+      <h2 class="section__title reveal-up">Amenities &amp; Services</h2>
+      <p class="section__desc reveal-up">Every Aurelio property is built around comfort, wellness, and effortless convenience.</p>
+    </div>
+    <div class="amenity-grid" id="amenityGrid"><!-- injected by JS --></div>
+  </section>
+
+  <!-- ================= SPECIAL OFFERS ================= -->
+  <section class="section section--navy" id="offers">
+    <div class="section__head section__head--light">
+      <p class="eyebrow eyebrow--gold reveal-up">Limited Time</p>
+      <h2 class="section__title section__title--light reveal-up">Special Offers</h2>
+      <p class="section__desc section__desc--light reveal-up">Seasonal savings, curated for those who plan ahead — or don't plan at all.</p>
+    </div>
+    <div class="offer-grid" id="offerGrid"><!-- injected by JS --></div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="section" id="gallery">
+    <div class="section__head">
+      <p class="eyebrow reveal-up">In Frame</p>
+      <h2 class="section__title reveal-up">Gallery</h2>
+      <p class="section__desc reveal-up">A glimpse into the mornings, views, and quiet corners waiting at every Aurelio address.</p>
+    </div>
+    <div class="masonry" id="masonryGallery"><!-- injected by JS --></div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="section section--beige" id="reviews">
+    <div class="section__head">
+      <p class="eyebrow reveal-up">Guest Stories</p>
+      <h2 class="section__title reveal-up">Testimonials</h2>
+    </div>
+
+    <div class="testimonial" id="testimonial">
+      <button class="testimonial__arrow testimonial__arrow--left" id="testimonialPrev" aria-label="Previous testimonial"><i class="fa-solid fa-chevron-left"></i></button>
+
+      <div class="testimonial__track" id="testimonialTrack"><!-- injected by JS --></div>
+
+      <button class="testimonial__arrow testimonial__arrow--right" id="testimonialNext" aria-label="Next testimonial"><i class="fa-solid fa-chevron-right"></i></button>
+
+      <div class="testimonial__dots" id="testimonialDots"></div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="section__head">
+      <p class="eyebrow reveal-up">Good to Know</p>
+      <h2 class="section__title reveal-up">Frequently Asked Questions</h2>
+    </div>
+    <div class="accordion" id="accordion"><!-- injected by JS --></div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section" id="contact">
+    <div class="contact">
+      <div class="contact__info reveal-up">
+        <p class="eyebrow">Reach Us</p>
+        <h2 class="section__title">Let's Talk</h2>
+        <p class="section__desc" style="margin-left:0;">Questions about a stay, a group booking, or a partnership? Our concierge team responds within one business day.</p>
+
+        <ul class="contact__list">
+          <li><i class="fa-solid fa-location-dot"></i><span>1 Aurelio Plaza, Suite 900, New York, NY 10001</span></li>
+          <li><i class="fa-solid fa-envelope"></i><span>concierge@aurelio-hotels.example</span></li>
+          <li><i class="fa-solid fa-phone"></i><span>+1 (555) 018&ndash;2040</span></li>
+        </ul>
+
+        <div class="contact__map" role="img" aria-label="Map placeholder showing Aurelio headquarters location">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>Map preview</span>
+        </div>
+      </div>
+
+      <form class="contact__form reveal-up" id="contactForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="cfName">Full name</label>
+            <input type="text" id="cfName" required>
+          </div>
+          <div class="form-field">
+            <label for="cfEmail">Email</label>
+            <input type="email" id="cfEmail" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="cfSubject">Subject</label>
+          <input type="text" id="cfSubject" required>
+        </div>
+        <div class="form-field">
+          <label for="cfMessage">Message</label>
+          <textarea id="cfMessage" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--gold btn--lg">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <a href="#home" class="nav__logo nav__logo--footer">
+        <span class="nav__logo-mark">A</span>
+        <span class="nav__logo-word">Aurelio</span>
+      </a>
+      <p>Extraordinary stays, thoughtfully curated across 42 destinations worldwide.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Explore</h4>
+      <a href="#hotels">Hotels</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <div class="footer__col">
+      <h4>Company</h4>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer__col footer__newsletter">
+      <h4>Stay in the Loop</h4>
+      <p>Fares, offers, and new openings — no more than twice a month.</p>
+      <form id="newsletterForm">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p>&copy; <span id="year"></span> Aurelio Hotels &amp; Resorts. All rights reserved.</p>
+    <div class="footer__legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= FLOATING BOOK BUTTON ================= -->
+<button class="floating-book" id="floatingBook">
+  <i class="fa-solid fa-calendar-check"></i>
+  <span>Book Now</span>
+</button>
+
+<!-- ================= BACK TO TOP ================= -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+  <button class="lightbox__arrow lightbox__arrow--left" id="lightboxPrev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+  <img src="" alt="" id="lightboxImg">
+  <button class="lightbox__arrow lightbox__arrow--right" id="lightboxNext" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<!-- ================= BOOKING MODAL ================= -->
+<div class="modal-overlay" id="bookingModalOverlay">
+  <div class="modal booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <button class="modal__close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
+
+    <div class="booking-modal__steps" id="bookingSteps">
+      <span class="step is-active" data-step="1"><i class="fa-solid fa-hotel"></i>Stay</span>
+      <span class="step" data-step="2"><i class="fa-solid fa-concierge-bell"></i>Extras</span>
+      <span class="step" data-step="3"><i class="fa-solid fa-credit-card"></i>Payment</span>
+    </div>
+
+    <h2 id="bookingModalTitle" class="modal__title">Reserve Your Stay</h2>
+
+    <form id="bookingForm">
+      <!-- STEP 1 -->
+      <div class="booking-step is-active" data-step="1">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modHotel">Hotel</label>
+            <select id="modHotel" required></select>
+          </div>
+          <div class="form-field">
+            <label for="modRoom">Room Type</label>
+            <select id="modRoom" required>
+              <option value="Deluxe Room|220">Deluxe Room &mdash; $220/night</option>
+              <option value="Executive Room|340">Executive Room &mdash; $340/night</option>
+              <option value="Family Suite|480">Family Suite &mdash; $480/night</option>
+              <option value="Presidential Suite|950">Presidential Suite &mdash; $950/night</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modCheckin">Check-in</label>
+            <input type="date" id="modCheckin" required>
+          </div>
+          <div class="form-field">
+            <label for="modCheckout">Check-out</label>
+            <input type="date" id="modCheckout" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modAdults">Adults</label>
+            <input type="number" id="modAdults" min="1" max="8" value="2" required>
+          </div>
+          <div class="form-field">
+            <label for="modChildren">Children</label>
+            <input type="number" id="modChildren" min="0" max="6" value="0" required>
+          </div>
+        </div>
+        <p class="form-error" id="dateError" hidden>Check-out date must be after the check-in date.</p>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--gold btn--lg" data-next="2">Continue <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="booking-step" data-step="2">
+        <p class="form-field__label-lg">Extra Services</p>
+        <div class="service-grid" id="serviceGrid"><!-- injected by JS --></div>
+
+        <div class="form-field">
+          <label for="modCoupon">Coupon Code</label>
+          <div class="coupon-row">
+            <input type="text" id="modCoupon" placeholder="e.g. AURELIO10">
+            <button type="button" class="btn btn--outline btn--sm" id="applyCoupon">Apply</button>
+          </div>
+          <p class="form-hint" id="couponMsg"></p>
+        </div>
+
+        <div class="modal__actions modal__actions--split">
+          <button type="button" class="btn btn--ghost" data-prev="1"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button type="button" class="btn btn--gold btn--lg" data-next="3">Continue <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="booking-step" data-step="3">
+        <div class="summary-card" id="summaryCard"><!-- injected by JS --></div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modCardName">Name on Card</label>
+            <input type="text" id="modCardName" required>
+          </div>
+          <div class="form-field">
+            <label for="modCardNumber">Card Number</label>
+            <input type="text" id="modCardNumber" placeholder="4242 4242 4242 4242" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modCardExpiry">Expiry</label>
+            <input type="text" id="modCardExpiry" placeholder="MM/YY" required>
+          </div>
+          <div class="form-field">
+            <label for="modCardCvc">CVC</label>
+            <input type="text" id="modCardCvc" placeholder="123" required>
+          </div>
+        </div>
+
+        <div class="modal__actions modal__actions--split">
+          <button type="button" class="btn btn--ghost" data-prev="2"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button type="submit" class="btn btn--gold btn--lg">Confirm &amp; Pay <i class="fa-solid fa-lock"></i></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= CONFIRMATION POPUP ================= -->
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-modal__icon"><i class="fa-solid fa-check"></i></div>
+    <h2 id="confirmTitle">Booking Confirmed</h2>
+    <p>A confirmation has been sent to your email. We can't wait to host you.</p>
+    <div class="confirm-modal__ref">Confirmation&nbsp;#<span id="confirmRef"></span></div>
+    <button class="btn btn--gold btn--lg" id="confirmClose">Done</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
